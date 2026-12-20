@@ -28,6 +28,10 @@ def _check(entry: str) -> str:
     for part in _PARTS:
         assert part in entry, "every planned beat must survive into the entry"
     assert entry.endswith("run."), "the verdict lands on the last word"
+    words = entry.split()
+    assert 20 <= len(words) <= 24, "the joke stays tight: no padding, no rush"
+    assert words[0] == "6:47.", "the non-round time opens the scene"
+    assert entry.count(".") == 4, "four stops, four beats, nothing extra"
     return entry
 
 
